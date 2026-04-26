@@ -1,0 +1,50 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+int ReadNumber(string Message)
+{
+	int Num = 0;
+	do
+    {
+		cout << Message ;
+		cin >> Num;
+		
+	} while (Num <= 0);
+	
+	cout << " ---------------- " << endl;
+	
+	return Num;
+
+
+}
+
+
+void PrintResult(int Num)
+{
+	int Reminder = 0;
+	while (Num > 0)
+	{
+		Reminder = Num % 10;
+		Num = Num / 10;
+		cout << Reminder << endl;
+
+
+
+	}
+
+
+}
+
+int main()
+{
+
+	PrintResult(ReadNumber("Enter Positive Number : "));
+	
+
+	return 0;
+}
+
+
+

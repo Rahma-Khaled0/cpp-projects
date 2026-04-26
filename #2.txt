@@ -1,0 +1,65 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+enum enPrimeNotPrime { Prime = 1, NotPrime = 2 };
+
+int ReadNumber(string Message)
+{
+	int Number;
+	do {
+		cout << Message << endl;
+		cin >> Number;
+	} while (Number <= 0);
+
+	cout << "\n--------\n";
+	return Number;
+}
+
+enPrimeNotPrime CheckNumber(int Number)
+{
+
+	if(Number<=1)
+		return enPrimeNotPrime::NotPrime;
+
+	int M = round(Number / 2);
+
+	for (int i = 2; i <= M; i++)
+	{
+		if (Number % i == 0) {
+			return enPrimeNotPrime::NotPrime;
+		}
+	}
+	return enPrimeNotPrime::Prime;
+}
+
+void ReturnPrimeOrNot(int Number)
+{
+	cout << endl;
+	cout << "Prime Number From " << 1 << " To " << Number << " : " << endl;
+	cout << endl;
+
+	for (int i = 1; i <= Number; i++)
+	{
+
+		if (CheckNumber(i) == enPrimeNotPrime::Prime)
+
+			cout << " " << i << endl;
+
+	}
+}
+
+
+
+int main()
+{
+
+	int Number = ReadNumber("Please Enter Number: ");
+
+	ReturnPrimeOrNot(Number);
+	cout << endl;
+
+
+	return 0;
+}
+

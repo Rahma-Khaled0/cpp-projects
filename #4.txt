@@ -1,0 +1,54 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+//Perfect Number = مجموع الارقام من غير باقي ماعدا نفسه
+
+int ReadNumber(string Message)
+{
+	int Number;
+	do {
+		cout << Message  ;
+		cin >> Number;
+	} while (Number <= 0);
+
+	cout << "\n--------\n";
+	return Number;
+}
+
+
+bool IsPerfectNumer(int num)
+{
+	int sum = 0;
+	for (int i = 1; i < num; i++)
+	{
+		if (num % i == 0)
+			sum += i;
+		
+	}
+	return num == sum;
+}
+
+void PrintPerfectNumbersFrom1ToN(int num)
+{
+	for (int i = 1; i <= num; i++)
+	{
+		if (IsPerfectNumer(i))
+		{
+			cout << i << endl;
+			
+		}
+		
+	}
+
+}
+
+
+int main()
+{
+
+	PrintPerfectNumbersFrom1ToN(ReadNumber("Enter Number:  "));
+	
+
+	return 0;
+}
